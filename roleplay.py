@@ -367,6 +367,8 @@ def get_pacific_date():
     return datetime.datetime.now(pacific_tz).strftime("%d/%m/%y")
 
 def check_and_update_requests():
+    if not isinstance(REQUEST_TRACKER_FILE, str) or not REQUEST_TRACKER_FILE.strip():
+        raise ValueError("Tracker file path is not defined")
     today_str = get_pacific_date()
     data = {"date": today_str, "requests_made": 0}
     
